@@ -11,3 +11,4 @@ extern pros::MotorGroup leftmotors;
 extern pros::MotorGroup rightmotors;
 extern lemlib::Drivetrain drivetrain;
 extern pros::Motor lift;
+extern pros::Motor intake;

@@ -30,11 +30,9 @@ void competition_initialize() {}
 
 void autonomous() {}
 
-//Lift Code (currently incomplete)
+//Lift Code 
 bool l1pressed = false; //lift variables for toggle
 int liftstate = 0; //lift variables for toggle
-bool l2pressed = false; //drivetrain variables for toggle
-int drivestate = 0; //drivetrain variables for toggle
 
 uint32_t timestamp; //lift needs to be on a timer so it can stop
 void updatelift( ){ 
@@ -57,6 +55,24 @@ else { l1pressed = false; }
 
 }
 //end of lift code
+
+//intake code
+void updateintake(){
+	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+		intake.move(127);
+	}
+	else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+		intake.move(-127);
+	}
+	else{
+		intake.move(0);
+	}
+	
+}
+//end of intake code
+
+bool l2pressed = false; //drivetrain variables for toggle
+int drivestate = 0; //drivetrain variables for toggle
 
 void opcontrol(
 	
@@ -97,20 +113,11 @@ void opcontrol(
 		pros::delay (10);
 		//lift code called
 		updatelift();
+		//intake code called
+		updateintake();
 	}
 }
-updateintake();
-void updateintake(){
-	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-		intake.move(127);
-	}
-	else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-		intake.move(-127);
-	}
-	else{
-		intake.move(0);
-	}
-	
-}
+
+
 
 

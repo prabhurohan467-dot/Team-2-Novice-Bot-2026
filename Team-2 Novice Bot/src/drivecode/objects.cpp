@@ -17,4 +17,5 @@ lemlib::Drivetrain drivetrain(
     bc it says on the Lemlib documentation that it should be 8 */
 ); 
 pros::Motor lift(5); //all ports should be changed later but for now lift is 5
+pros::Motor intake(6);
 
