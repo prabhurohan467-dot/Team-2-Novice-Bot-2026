@@ -88,8 +88,6 @@ void opcontrol(
 		//direction is stick going right for pos value and left for neg value
 		int left = throttle + direction;
 		int right = throttle - direction;
-		leftmotors.move(left);
-		rightmotors.move(right);
 
 		/*toggle for different drive train modes
 		this one will just be a test to see if the drive modes work
@@ -97,19 +95,17 @@ void opcontrol(
 		if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) { 
 			if(!l2pressed) {
 				l2pressed = true;
-				if(drivestate == 0) {
-					drivestate = 1;
-					leftmotors.move(0);
-					rightmotors.move(0);
-				}
-				else if (drivestate == 1) { 
-					drivestate = 0;
-					leftmotors.move(left);
-					rightmotors.move(right);
-				}
+				drivestate = !drivestate;
+				
 			}
-		} 
-		
+		} else { l2pressed = false; }
+		if(drivestate == 1) {
+			throttle = -throttle;
+			direction = -direction;
+		}
+
+		leftmotors.move(left);
+		rightmotors.move(right);
 		pros::delay (10);
 		//lift code called
 		updatelift();
