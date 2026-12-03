@@ -30,32 +30,16 @@ void competition_initialize() {}
 
 void autonomous() {}
 
-//Lift Code 
-bool l1pressed = false; //lift variables for toggle
-int liftstate = 0; //lift variables for toggle
-
-uint32_t timestamp; //lift needs to be on a timer so it can stop
-void updatelift( ){ 
-if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) { 
-	if(!l1pressed) {
-		timestamp = pros::millis();
-		l1pressed = true;
-		if(liftstate == 0) {
-			liftstate = 1;
-			lift.move(127);
-		}
-		else if (liftstate == 1) { 
-			liftstate = 0;
-			lift.move(-127);
-		}
+//lift code 
+void updatelift() { 
+	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) { 
+		lift.move(127);
 	}
-	if (pros::millis() - timestamp >= 500) { lift.move(0);}
-} 
-else { l1pressed = false; } 
-
+	else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) { 
+		lift.move(-127);
+	}
+	else {lift.move(0);}
 }
-//end of lift code
-
 //intake code
 void updateintake(){
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
